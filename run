@@ -1,0 +1,4 @@
+#!/usr/bin/bash
+gcc $1 \
+  && ./a.out $2 \
+  && rm -rf a.out
