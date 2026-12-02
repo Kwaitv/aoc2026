@@ -15,32 +15,26 @@ enum waypoint_t {
 enum waypoint_t char2enum(char val){
   enum waypoint_t ret = END;
   switch(val){
-    case 'r': ret = RED; break;
+    case 'r': ret = RED;    break;
     case 'o': ret = ORANGE; break;
     case 'y': ret = YELLOW; break;
-    case 'g': ret = GREEN; break;
-    case 'b': ret = BLUE; break;
+    case 'g': ret = GREEN;  break;
+    case 'b': ret = BLUE;   break;
     case 'v': ret = VIOLET; break;
-    default: ret = END; break;
+    default:  ret = END;    break;
   }
   return ret;
 }
 
 int c_dist(char curr, char next){
   enum waypoint_t en_curr = char2enum(curr),
-                en_next = char2enum(next);
+                  en_next = char2enum(next);
   int ret = 0;
 
-  if (next == 10){
-    ret = 0;
-  } else if (en_curr > en_next){
-    ret += (END - en_curr) + en_next;
-  } else if (en_curr == en_next){
-    ret += END;
-  } else {
-    ret += en_next - en_curr;
-  }
-  //printf("%d ", ret);
+  if (next == 10)               ret = 0;
+  else if (en_curr > en_next)   ret += (END - en_curr) + en_next;
+  else if (en_curr == en_next)  ret += END;
+  else                          ret += en_next - en_curr;
 
   return ret;
 }
@@ -53,7 +47,6 @@ void path_walk(const char *restrict fname){
       char curr = 'r';
       for(int i = 0; i < BUFF_LEN && waypoints[i] != 0; i++){
         char next = waypoints[i];
-        //printf("%c", waypoints[i]);
         dist += c_dist(curr, next);
         curr = next;
       }
