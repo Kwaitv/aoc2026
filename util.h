@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define F_HANDLE(fname, buf, buf_len, inner) {\
   FILE *fptr = fopen(fname, "r"); \
